@@ -1,0 +1,10 @@
+Coloque aqui o logo oficial da Villares Metals com o nome:
+
+    logo-villares.png   (ou .svg)
+
+Recomendado: versão do logo com fundo transparente.
+A sidebar é azul-marinho, então o layout aplica um filtro para exibir
+o logo em branco automaticamente (classe .sidebar-logo).
+
+Enquanto o arquivo não existir, é exibido um logo desenhado em SVG
+(losango + texto "VILLARES METALS") como fallback — veja _Layout.cshtml.

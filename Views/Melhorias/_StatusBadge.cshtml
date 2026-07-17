@@ -1,0 +1,13 @@
+@model PortalMelhorias.Models.StatusMelhoria
+@{
+    var cls = Model switch
+    {
+        StatusMelhoria.Rascunho => "badge-rascunho",
+        StatusMelhoria.EmAnalise => "badge-analise",
+        StatusMelhoria.Aprovada => "badge-aprovada",
+        StatusMelhoria.Rejeitada => "badge-rejeitada",
+        StatusMelhoria.Concluida => "badge-concluida",
+        _ => "badge-rascunho"
+    };
+}
+<span class="status-badge @cls">@Model.GetDisplayName()</span>

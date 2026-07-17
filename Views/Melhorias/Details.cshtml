@@ -1,0 +1,64 @@
+@model PortalMelhorias.Models.Melhoria
+@{
+    ViewData["Title"] = "Detalhes da melhoria";
+}
+
+<div class="breadcrumb-mini">
+    <a asp-action="Index">Melhorias</a> <i class="fa-solid fa-chevron-right" style="font-size:.6rem"></i> <span>Detalhes</span>
+</div>
+
+<div class="page-head">
+    <div>
+        <h1>@Model.Titulo</h1>
+        <p class="page-sub">Detalhes da melhoria</p>
+    </div>
+    <a class="btn btn-ghost" asp-action="Index"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+</div>
+
+<div class="card details-card">
+    <div class="details-status">
+        <partial name="_StatusBadge" model="Model.Status" />
+        <span class="prio prio-@Model.Prioridade.ToString().ToLower()">Prioridade @Model.Prioridade.GetDisplayName()</span>
+    </div>
+
+    <dl class="details-grid">
+        <div>
+            <dt>Categoria</dt>
+            <dd>@Model.Categoria.GetDisplayName()</dd>
+        </div>
+        <div>
+            <dt>Setor responsável</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.SetorResponsavel) ? "—" : Model.SetorResponsavel)</dd>
+        </div>
+        <div>
+            <dt>Autor</dt>
+            <dd>@(Model.Usuario?.Nome ?? "—")</dd>
+        </div>
+        <div>
+            <dt>Criada em</dt>
+            <dd>@Model.DataCriacao.ToString("dd/MM/yyyy HH:mm")</dd>
+        </div>
+        <div>
+            <dt>Última atualização</dt>
+            <dd>@(Model.DataAtualizacao?.ToString("dd/MM/yyyy HH:mm") ?? "—")</dd>
+        </div>
+    </dl>
+
+    <div class="details-block">
+        <h4>Descrição</h4>
+        <p>@Model.Descricao</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.BeneficioEsperado))
+    {
+        <div class="details-block">
+            <h4>Benefício esperado</h4>
+            <p>@Model.BeneficioEsperado</p>
+        </div>
+    }
+
+    <div class="form-actions">
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><i class="fa-solid fa-pen"></i> Editar</a>
+        <a class="btn btn-danger-outline" asp-action="Delete" asp-route-id="@Model.Id"><i class="fa-solid fa-trash"></i> Excluir</a>
+    </div>
+</div>

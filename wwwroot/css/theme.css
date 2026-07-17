@@ -1,0 +1,96 @@
+/* =====================================================================
+   Villares Metals — Design System
+   Tokens centrais de cor, tipografia, espaçamento e sombras.
+   ===================================================================== */
+:root {
+    /* Marca Villares */
+    --villares-navy:      #1b3a6b;  /* azul-marinho do padrão geométrico/logo */
+    --villares-navy-700:  #16305a;
+    --villares-navy-900:  #0f2140;
+    --villares-blue:      #0a5ca8;  /* azul voestalpine (wordmark) */
+    --villares-blue-600:  #0b6cc4;
+    --villares-blue-100:  #e6f0fa;
+
+    /* Superfícies neutras */
+    --surface:      #ffffff;
+    --surface-alt:  #f5f7fb;
+    --surface-2:    #eef2f8;
+    --border:       #e2e8f0;
+    --border-strong:#cbd5e1;
+
+    /* Texto */
+    --ink:        #1e293b;
+    --ink-soft:   #475569;
+    --muted:      #64748b;
+    --on-navy:    #eaf1fb;
+
+    /* Estados */
+    --success: #16a34a; --success-bg: #dcfce7; --success-ink: #166534;
+    --warning: #d97706; --warning-bg: #fef3c7; --warning-ink: #92400e;
+    --danger:  #dc2626; --danger-bg:  #fee2e2; --danger-ink:  #991b1b;
+    --info:    #2563eb; --info-bg:    #dbeafe; --info-ink:    #1e40af;
+
+    /* Forma */
+    --radius-sm: 8px;
+    --radius:    12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+
+    /* Sombras */
+    --shadow-xs: 0 1px 2px rgba(15, 33, 64, .06);
+    --shadow-sm: 0 1px 3px rgba(15, 33, 64, .08), 0 1px 2px rgba(15, 33, 64, .04);
+    --shadow:    0 4px 12px rgba(15, 33, 64, .10);
+    --shadow-lg: 0 12px 32px -8px rgba(15, 33, 64, .22);
+    --shadow-navy: 0 10px 30px -10px rgba(27, 58, 107, .45);
+
+    /* Layout */
+    --sidebar-w:      264px;
+    --sidebar-w-mini: 76px;
+    --topbar-h:       64px;
+
+    /* Transições */
+    --t-fast: .15s ease;
+    --t:      .25s cubic-bezier(.4, 0, .2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 15px; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--surface-alt);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a { color: var(--villares-blue); }
+
+/* Padrão geométrico sutil da marca (usado em headers/hero) */
+.villares-pattern {
+    background-color: var(--villares-navy);
+    background-image:
+        linear-gradient(135deg, rgba(255,255,255,.05) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255,255,255,.05) 25%, transparent 25%),
+        linear-gradient(45deg,  rgba(255,255,255,.04) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255,255,255,.04) 25%, transparent 25%);
+    background-size: 44px 44px;
+    background-position: 0 0, 22px 0, 22px -22px, 0 22px;
+}
+
+/* Utilitário de foco acessível */
+:focus-visible {
+    outline: 2px solid var(--villares-blue);
+    outline-offset: 2px;
+}
+
+/* Scrollbar discreta */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--muted); }

@@ -1,0 +1,113 @@
+@model IEnumerable<PortalMelhorias.Models.Melhoria>
+@{
+    ViewData["Title"] = "Melhorias";
+}
+
+<div class="page-head">
+    <div>
+        <h1>Melhorias</h1>
+        <p class="page-sub">Ideias cadastradas e seu fluxo de aprovação</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create"><i class="fa-solid fa-circle-plus"></i> Nova ideia</a>
+</div>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success" data-autohide>
+        <i class="fa-solid fa-circle-check"></i> @TempData["Sucesso"]
+    </div>
+}
+
+<!-- KPIs -->
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon i-total"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="stat-meta"><div class="stat-value">@ViewBag.TotalGeral</div><div class="stat-label">Total de ideias</div></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon i-analise"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="stat-meta"><div class="stat-value">@ViewBag.TotalAnalise</div><div class="stat-label">Em análise</div></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon i-aprov"><i class="fa-solid fa-thumbs-up"></i></div>
+        <div class="stat-meta"><div class="stat-value">@ViewBag.TotalAprovadas</div><div class="stat-label">Aprovadas</div></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon i-concl"><i class="fa-solid fa-flag-checkered"></i></div>
+        <div class="stat-meta"><div class="stat-value">@ViewBag.TotalConcluidas</div><div class="stat-label">Concluídas</div></div>
+    </div>
+</div>
+
+<div class="dt-card">
+    <div class="dt-toolbar">
+        <select id="statusFilter" class="filter-select" aria-label="Filtrar por status">
+            <option value="">Todos os status</option>
+            @foreach (StatusMelhoria s in Enum.GetValues(typeof(StatusMelhoria)))
+            {
+                <option value="@s.GetDisplayName()">@s.GetDisplayName()</option>
+            }
+        </select>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-inbox"></i></div>
+            <h3>Nenhuma melhoria encontrada</h3>
+            <p>Que tal cadastrar a primeira ideia?</p>
+            <a class="btn btn-primary" asp-action="Create"><i class="fa-solid fa-circle-plus"></i> Nova ideia</a>
+        </div>
+    }
+    else
+    {
+        <table id="tblMelhorias" class="table" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Categoria</th>
+                    <th>Prioridade</th>
+                    <th>Status</th>
+                    <th>Autor</th>
+                    <th>Criada em</th>
+                    <th data-dt-order="disable" class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><a class="row-title" asp-action="Details" asp-route-id="@item.Id">@item.Titulo</a></td>
+                        <td>@item.Categoria.GetDisplayName()</td>
+                        <td>
+                            @{
+                                var pIcon = item.Prioridade switch
+                                {
+                                    PrioridadeMelhoria.Alta => "fa-angles-up",
+                                    PrioridadeMelhoria.Media => "fa-equals",
+                                    _ => "fa-angles-down"
+                                };
+                            }
+                            <span class="prio prio-@item.Prioridade.ToString().ToLower()">
+                                <i class="fa-solid @pIcon"></i> @item.Prioridade.GetDisplayName()
+                            </span>
+                        </td>
+                        <td data-order="@((int)item.Status)"><partial name="_StatusBadge" model="item.Status" /></td>
+                        <td>@(item.Usuario?.Nome ?? "—")</td>
+                        <td data-order="@item.DataCriacao.Ticks">@item.DataCriacao.ToString("dd/MM/yyyy")</td>
+                        <td class="text-end">
+                            <div class="row-actions">
+                                <a class="act-btn" asp-action="Details" asp-route-id="@item.Id" title="Detalhes"><i class="fa-solid fa-eye"></i></a>
+                                <a class="act-btn" asp-action="Edit" asp-route-id="@item.Id" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                                <a class="act-btn act-danger" asp-action="Delete" asp-route-id="@item.Id" title="Excluir"><i class="fa-solid fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/melhorias-index.js" asp-append-version="true"></script>
+}

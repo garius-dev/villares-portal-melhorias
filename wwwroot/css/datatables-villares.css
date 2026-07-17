@@ -1,0 +1,163 @@
+/* =====================================================================
+   DataTables — skin moderno Villares (sobre o tema bootstrap5)
+   ===================================================================== */
+
+.dt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px 20px 8px;
+    overflow: hidden;
+}
+
+/* Barra superior (busca + length) */
+.dt-container .dt-search input {
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 9px 12px 9px 34px !important;
+    font-size: .9rem !important;
+    background: var(--surface-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E") no-repeat 11px center !important;
+    min-width: 240px;
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.dt-container .dt-search input:focus {
+    border-color: var(--villares-blue) !important;
+    box-shadow: 0 0 0 3px rgba(10,92,168,.14) !important;
+    outline: none !important;
+}
+.dt-container .dt-search label { font-size: 0; } /* esconde "Search:" */
+
+.dt-container .dt-length select {
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 7px 28px 7px 10px !important;
+    font-size: .86rem !important;
+    background-color: var(--surface) !important;
+}
+.dt-container .dt-length label,
+.dt-container .dt-info { color: var(--muted); font-size: .84rem; }
+
+/* Tabela */
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    width: 100% !important;
+    margin: 14px 0 !important;
+}
+table.dataTable thead th {
+    background: var(--surface-alt);
+    color: var(--muted) !important;
+    font-size: .72rem !important;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-weight: 700 !important;
+    border-bottom: 1px solid var(--border) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 13px 16px !important;
+    vertical-align: middle;
+}
+table.dataTable thead th:first-child { border-top-left-radius: var(--radius-sm); border-left: 1px solid var(--border); }
+table.dataTable thead th:last-child  { border-top-right-radius: var(--radius-sm); border-right: 1px solid var(--border); }
+
+table.dataTable tbody td {
+    padding: 13px 16px !important;
+    font-size: .9rem;
+    border-bottom: 1px solid var(--surface-2) !important;
+    vertical-align: middle;
+    color: var(--ink);
+}
+table.dataTable tbody tr { transition: background var(--t-fast); }
+table.dataTable tbody tr:hover { background: var(--villares-blue-100) !important; }
+table.dataTable tbody tr:last-child td { border-bottom: 1px solid var(--border) !important; }
+
+/* Ordenação */
+table.dataTable thead .dt-orderable-asc,
+table.dataTable thead .dt-orderable-desc { cursor: pointer; }
+table.dataTable thead th.dt-ordering-asc,
+table.dataTable thead th.dt-ordering-desc { color: var(--villares-navy) !important; }
+
+.row-title { color: var(--villares-blue); text-decoration: none; font-weight: 600; }
+.row-title:hover { text-decoration: underline; }
+
+/* Ações na linha */
+.row-actions { display: flex; gap: 4px; justify-content: flex-end; }
+.act-btn {
+    width: 32px; height: 32px; border-radius: var(--radius-sm);
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--ink-soft); font-size: .85rem;
+    border: 1px solid transparent; transition: all var(--t-fast);
+}
+.act-btn:hover { background: var(--surface-2); color: var(--villares-blue); }
+.act-btn.act-danger:hover { background: var(--danger-bg); color: var(--danger); }
+
+/* Paginação */
+/* Paginação — integração Bootstrap5 usa .pagination > .page-item > .page-link */
+.dt-container .pagination {
+    margin: 8px 0 4px !important;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+.dt-container .pagination .page-item .page-link {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px !important;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: .84rem !important;
+    color: var(--ink-soft) !important;
+    background: var(--surface) !important;
+    box-shadow: none !important;
+    transition: all var(--t-fast);
+}
+.dt-container .pagination .page-item .page-link:hover {
+    border-color: var(--villares-blue) !important;
+    color: var(--villares-blue) !important;
+    background: var(--villares-blue-100) !important;
+    z-index: 1;
+}
+.dt-container .pagination .page-item .page-link:focus {
+    box-shadow: 0 0 0 3px rgba(10,92,168,.15) !important;
+    outline: none;
+}
+.dt-container .pagination .page-item.active .page-link {
+    background: var(--villares-blue) !important;
+    border-color: var(--villares-blue) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px -4px rgba(10,92,168,.55) !important;
+}
+.dt-container .pagination .page-item.disabled .page-link {
+    opacity: .5;
+    background: var(--surface-alt) !important;
+    color: var(--muted) !important;
+    border-color: var(--border) !important;
+}
+
+/* Responsive plugin — botão expandir */
+table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before {
+    background-color: var(--villares-blue) !important;
+    border: none !important;
+    box-shadow: 0 2px 6px -2px rgba(10,92,168,.6) !important;
+}
+table.dataTable > tbody > tr.child ul.dtr-details > li {
+    border-bottom: 1px solid var(--surface-2);
+    padding: 7px 0;
+}
+table.dataTable > tbody > tr.child span.dtr-title { color: var(--muted); font-weight: 600; }
+
+/* Toolbar de filtros custom acima da tabela */
+.dt-toolbar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 4px;
+}
+.dt-toolbar .filter-select {
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    padding: 8px 12px; font-size: .86rem; background: var(--surface); color: var(--ink-soft);
+}
+.dt-toolbar .filter-select:focus { outline: none; border-color: var(--villares-blue); }
+
+@media (max-width: 560px) {
+    .dt-container .dt-search input { min-width: 0; width: 100%; }
+    .dt-card { padding: 14px; }
+}

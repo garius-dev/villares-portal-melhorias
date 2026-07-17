@@ -1,0 +1,49 @@
+@model PortalMelhorias.Models.Melhoria
+@{
+    ViewData["Title"] = "Excluir melhoria";
+}
+
+<div class="breadcrumb-mini">
+    <a asp-action="Index">Melhorias</a> <i class="fa-solid fa-chevron-right" style="font-size:.6rem"></i> <span>Excluir</span>
+</div>
+
+<div class="page-head">
+    <div>
+        <h1>Excluir melhoria</h1>
+        <p class="page-sub">Esta ação não pode ser desfeita</p>
+    </div>
+    <a class="btn btn-ghost" asp-action="Index"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+</div>
+
+<div class="card">
+    <div class="confirm-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i> Tem certeza que deseja excluir a melhoria abaixo?
+    </div>
+
+    <dl class="details-grid">
+        <div>
+            <dt>Título</dt>
+            <dd>@Model.Titulo</dd>
+        </div>
+        <div>
+            <dt>Categoria</dt>
+            <dd>@Model.Categoria.GetDisplayName()</dd>
+        </div>
+        <div>
+            <dt>Status</dt>
+            <dd><partial name="_StatusBadge" model="Model.Status" /></dd>
+        </div>
+        <div>
+            <dt>Autor</dt>
+            <dd>@(Model.Usuario?.Nome ?? "—")</dd>
+        </div>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Sim, excluir</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,47 @@
+@model PortalMelhorias.Models.Melhoria
+
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+<div class="form-grid">
+    <div class="form-field span-2">
+        <label asp-for="Titulo"></label>
+        <input asp-for="Titulo" class="input" placeholder="Ex.: Automatizar relatório mensal de vendas" />
+        <span asp-validation-for="Titulo" class="field-error"></span>
+    </div>
+
+    <div class="form-field span-2">
+        <label asp-for="Descricao"></label>
+        <textarea asp-for="Descricao" class="input" rows="5" placeholder="Descreva a ideia, o problema atual e a solução proposta..."></textarea>
+        <span asp-validation-for="Descricao" class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Categoria"></label>
+        <select asp-for="Categoria" asp-items="Html.GetEnumSelectList<CategoriaMelhoria>()" class="input"></select>
+        <span asp-validation-for="Categoria" class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Prioridade"></label>
+        <select asp-for="Prioridade" asp-items="Html.GetEnumSelectList<PrioridadeMelhoria>()" class="input"></select>
+        <span asp-validation-for="Prioridade" class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<StatusMelhoria>()" class="input"></select>
+        <span asp-validation-for="Status" class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="SetorResponsavel"></label>
+        <input asp-for="SetorResponsavel" class="input" placeholder="Ex.: TI, RH, Operações..." />
+        <span asp-validation-for="SetorResponsavel" class="field-error"></span>
+    </div>
+
+    <div class="form-field span-2">
+        <label asp-for="BeneficioEsperado"></label>
+        <textarea asp-for="BeneficioEsperado" class="input" rows="3" placeholder="Qual ganho essa melhoria traz? (economia, tempo, qualidade...)"></textarea>
+        <span asp-validation-for="BeneficioEsperado" class="field-error"></span>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@model PortalMelhorias.Models.Melhoria
+@{
+    ViewData["Title"] = "Nova melhoria";
+}
+
+<div class="breadcrumb-mini">
+    <a asp-action="Index">Melhorias</a> <i class="fa-solid fa-chevron-right" style="font-size:.6rem"></i> <span>Nova</span>
+</div>
+
+<div class="page-head">
+    <div>
+        <h1>Nova melhoria</h1>
+        <p class="page-sub">Cadastre uma nova ideia no portal</p>
+    </div>
+    <a class="btn btn-ghost" asp-action="Index"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+</div>
+
+<div class="card">
+    <form asp-action="Create" method="post">
+        <partial name="_Form" model="Model" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar melhoria</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

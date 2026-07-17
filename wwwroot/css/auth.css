@@ -1,0 +1,122 @@
+/* ===== Tela de autenticação (login) — tema Villares Metals ===== */
+
+.auth-body {
+    min-height: 100vh;
+    background: var(--surface-alt);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+}
+
+.auth-shell {
+    width: 100%; max-width: 980px; min-height: 600px;
+    display: grid; grid-template-columns: 1.05fr 1fr;
+    background: var(--surface);
+    border-radius: var(--radius-xl); overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Painel lateral com padrão geométrico oficial da marca */
+.auth-showcase {
+    position: relative; color: #fff;
+    background: var(--villares-navy);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 52px 48px; overflow: hidden;
+}
+/* imagem do shape geométrico como decoração de fundo */
+.showcase-shape {
+    position: absolute; top: 50%; right: -60px; transform: translateY(-50%);
+    height: 118%; width: auto; opacity: .5;
+    pointer-events: none; user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+.auth-showcase::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(150deg, rgba(15,33,64,.35) 0%, rgba(15,33,64,.72) 100%);
+}
+.showcase-content { position: relative; z-index: 1; }
+
+.showcase-logo { margin-bottom: 40px; }
+.showcase-logo img {
+    height: 30px; width: auto; max-width: 210px;
+    filter: brightness(0) invert(1); /* wordmark azul -> branco sobre o navy */
+}
+
+.auth-showcase h2 { font-size: 2.3rem; line-height: 1.12; margin: 0 0 16px; font-weight: 800; }
+.auth-showcase p { font-size: 1rem; line-height: 1.65; color: rgba(255,255,255,.88); margin: 0 0 30px; max-width: 42ch; }
+
+.showcase-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 13px; font-size: .95rem; }
+.showcase-list li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.94); }
+.showcase-list i { color: #7fb2e6; }
+
+.showcase-foot {
+    position: relative; z-index: 1; margin-top: 40px;
+    font-size: .8rem; color: rgba(255,255,255,.6); letter-spacing: .4px;
+}
+
+/* Painel do formulário */
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 48px 44px; }
+.auth-card { width: 100%; max-width: 372px; }
+
+.auth-brand { text-align: center; margin-bottom: 30px; }
+.auth-logo { height: 34px; width: auto; max-width: 220px; margin-bottom: 18px; }
+.auth-brand h1 { font-size: 1.4rem; margin: 0 0 4px; color: var(--villares-navy); font-weight: 700; }
+.auth-brand p { color: var(--muted); margin: 0; font-size: .9rem; }
+
+.auth-form { display: grid; gap: 18px; }
+
+.form-field { display: grid; gap: 6px; }
+.form-field label { font-size: .84rem; font-weight: 600; color: var(--ink-soft); }
+
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-icon { position: absolute; left: 13px; font-size: .9rem; color: #94a3b8; pointer-events: none; }
+.input-wrap input {
+    width: 100%; padding: 12px 44px 12px 40px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    font-size: .95rem; background: var(--surface); color: var(--ink);
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.input-wrap input:focus { outline: none; border-color: var(--villares-blue); box-shadow: 0 0 0 3px rgba(10,92,168,.15); }
+
+.toggle-pass {
+    position: absolute; right: 8px; background: none; border: none; cursor: pointer;
+    color: #94a3b8; padding: 8px; font-size: .95rem;
+}
+.toggle-pass:hover { color: var(--villares-blue); }
+
+.form-row { display: flex; align-items: center; justify-content: space-between; font-size: .85rem; }
+.checkbox { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); cursor: pointer; }
+.checkbox input { width: 16px; height: 16px; accent-color: var(--villares-blue); }
+.link-muted { color: var(--villares-blue); text-decoration: none; }
+.link-muted:hover { text-decoration: underline; }
+
+.btn-primary {
+    background: var(--villares-blue); color: #fff; border: none;
+    border-radius: var(--radius-sm); padding: 13px; font-size: .98rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background var(--t-fast), transform .05s; box-shadow: 0 6px 16px -6px rgba(10,92,168,.6);
+}
+.btn-primary:hover { background: var(--villares-blue-600); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-block { width: 100%; }
+
+.auth-hint {
+    display: flex; align-items: center; gap: 8px; justify-content: center;
+    text-align: center; font-size: .82rem; color: var(--muted);
+    background: var(--surface-alt); border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm); padding: 11px;
+}
+.auth-hint i { color: var(--villares-blue); }
+
+.field-error { color: var(--danger); font-size: .78rem; }
+.auth-error {
+    background: var(--danger-bg); color: var(--danger-ink); border: 1px solid #fecaca;
+    border-radius: var(--radius-sm); padding: 11px 13px; font-size: .85rem;
+}
+.auth-error:empty { display: none; }
+
+@media (max-width: 860px) {
+    .auth-shell { grid-template-columns: 1fr; max-width: 430px; min-height: auto; }
+    .auth-showcase { display: none; }
+    .auth-main { padding: 40px 28px; }
+}

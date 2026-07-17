@@ -1,0 +1,12 @@
+## .NET
+bin/
+obj/
+*.user
+
+## Banco de dados Access gerado (recriado por migration na 1ª execução)
+App_Data/*.accdb
+App_Data/*.laccdb
+
+## IDE
+.vs/
+.vscode/

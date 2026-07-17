@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Portal de Melhorias | Villares Metals</title>
+    <meta name="theme-color" content="#1b3a6b" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables/responsive/css/responsive.bootstrap5.min.css" />
+
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/datatables-villares.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var nome = User.Identity?.Name ?? "Usuário";
+        var iniciais = string.Join("", nome.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                          .Take(2).Select(p => char.ToUpper(p[0])));
+        string ActiveIf(string controller) =>
+            (ViewContext.RouteData.Values["controller"]?.ToString() == controller) ? "active" : "";
+    }
+
+    <div class="app-shell">
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <!-- Wordmark completo (modo expandido) e shape isolado (modo mini colapsado) -->
+                <img src="~/img/logo_villares.png" alt="Villares Metals" class="sidebar-logo sidebar-logo-full" />
+                <img src="~/img/square_shape_blue_dark.png" alt="Villares" class="sidebar-logo sidebar-logo-mini" />
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Principal</div>
+
+                <div class="nav-item">
+                    <a class="nav-link @ActiveIf("Melhorias")" data-title="Melhorias"
+                       asp-controller="Melhorias" asp-action="Index">
+                        <span class="nav-icon"><i class="fa-solid fa-lightbulb"></i></span>
+                        <span class="nav-text">Melhorias</span>
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" data-title="Nova ideia"
+                       asp-controller="Melhorias" asp-action="Create">
+                        <span class="nav-icon"><i class="fa-solid fa-circle-plus"></i></span>
+                        <span class="nav-text">Nova ideia</span>
+                    </a>
+                </div>
+
+                <div class="nav-section-label">Gestão</div>
+
+                <!-- Item com submenu colapsável -->
+                <div class="nav-item has-sub">
+                    <button type="button" class="nav-link" data-submenu-toggle data-title="Fluxo de aprovação">
+                        <span class="nav-icon"><i class="fa-solid fa-diagram-project"></i></span>
+                        <span class="nav-text">Fluxo de aprovação</span>
+                        <i class="fa-solid fa-chevron-right nav-caret"></i>
+                    </button>
+                    <div class="nav-sub">
+                        <div class="nav-sub-inner">
+                            <a class="nav-link" asp-controller="Melhorias" asp-action="Index" asp-route-status="1">
+                                <span class="nav-text">Em análise</span>
+                            </a>
+                            <a class="nav-link" asp-controller="Melhorias" asp-action="Index" asp-route-status="2">
+                                <span class="nav-text">Aprovadas</span>
+                            </a>
+                            <a class="nav-link" asp-controller="Melhorias" asp-action="Index" asp-route-status="4">
+                                <span class="nav-text">Concluídas</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item has-sub">
+                    <button type="button" class="nav-link" data-submenu-toggle data-title="Relatórios">
+                        <span class="nav-icon"><i class="fa-solid fa-chart-column"></i></span>
+                        <span class="nav-text">Relatórios</span>
+                        <i class="fa-solid fa-chevron-right nav-caret"></i>
+                    </button>
+                    <div class="nav-sub">
+                        <div class="nav-sub-inner">
+                            <a class="nav-link" href="#"><span class="nav-text">Por categoria</span></a>
+                            <a class="nav-link" href="#"><span class="nav-text">Por status</span></a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <span class="user-avatar">@iniciais</span>
+                    <span class="u-meta">
+                        <span class="u-name">@nome</span>
+                        <span class="u-role">Colaborador</span>
+                    </span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ================= CONTEÚDO ================= -->
+        <div class="main-wrap">
+            <header class="topbar">
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Alternar menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span class="topbar-title">@ViewData["Title"]</span>
+                <span class="topbar-spacer"></span>
+
+                <a class="topbar-action" asp-controller="Melhorias" asp-action="Create" title="Nova ideia">
+                    <i class="fa-solid fa-plus"></i>
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn-logout-top">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="d-none d-sm-inline">Sair</span>
+                    </button>
+                </form>
+            </header>
+
+            <main class="content">
+                @RenderBody()
+            </main>
+
+            <footer class="app-footer">
+                <span>© @DateTime.Now.Year Portal de Melhorias — <strong>Villares Metals</strong></span>
+                <span>aplicação de demonstração</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/datatables/js/js/dataTables.min.js"></script>
+    <script src="~/lib/datatables/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/lib/datatables/responsive/js/js/dataTables.responsive.min.js"></script>
+    <script src="~/lib/datatables/responsive/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/js/sidebar.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
